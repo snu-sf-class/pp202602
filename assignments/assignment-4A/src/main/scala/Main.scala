@@ -28,7 +28,7 @@ import scala.util.control.TailCalls._
   */
 
 object Lazylist{
-  import Data.* 
+  import Data.*
 /**
   * Problem 1-1
   * 
@@ -45,11 +45,11 @@ object Lazylist{
     def get = Some(hd,tl)
   }
 
-  implicit def lazylistIter[A]: Iter[Lazylist,A] = new {
+  given lazylistIter[A]: Iter[Lazylist,A] = new {
     def get[A] (l: Lazylist[A]) = ???
   }
 
-  implicit def lazylistListIF[A]: ListIF[Lazylist,A] = new {
+  given lazylistListIF[A]: ListIF[Lazylist,A] = new {
     def empty[A] = ???
     def cons[A] (a: A, l: =>Lazylist[A]) = ???
     def iter[A] = lazylistIter[A]
@@ -80,16 +80,16 @@ object Assignment4A:
   * 
   * remark : fibo[List] will cause error. 
   */
-  def fibo[L[_]] (implicit listIF : ListIF[L,Long]) : L[Long] = ???
+  def fibo[L[_]] (using listIF : ListIF[L,Long]) : L[Long] = ???
 
 /** 
   * getN(l,n) is a list of first n elements of l.
   * 
   * ex): getN([1,2,3,4...], 3) = [1,2,3]
   */
-  def getN[A, L[_]](l: L[A], n: Int) (implicit listIF : ListIF[L,A]) : L[A] = ???
+  def getN[A, L[_]](l: L[A], n: Int) (using listIF : ListIF[L,A]) : L[A] = ???
 
 /** 
   * toIList(l) is a List version of given list l.
   */
-  def toList[A, L[_]](x: L[A]) (implicit listIF : ListIF[L,A]) : List[A] = ???
+  def toList[A, L[_]](x: L[A]) (using listIF : ListIF[L,A]) : List[A] = ???

@@ -78,8 +78,8 @@ object Assignment4B:
 
   // TODO: Implement `addTask`.
   def addTask[Q, I, A](uQ: Q, nQ: Q, task: I)
-    (implicit QUEUE: Queue[Q, I], TASK: Task[I, A]): (Q, Q) = ???
+    (using QUEUE: Queue[Q, I], TASK: Task[I, A]): (Q, Q) = ???
 
   // TODO: Implement `processTask`.
   def processTask[Q, I, A](uQ: Q, nQ: Q)
-    (implicit QUEUE: Queue[Q, I], TASK: Task[I, A]): (String, Q, Q) = ???
+    (using QUEUE: Queue[Q, I], TASK: Task[I, A]): (String, Q, Q) = ???

@@ -54,7 +54,7 @@ object TypeClass:
   
   object Box:
     implicit // needed for implicit conversion of D into Box[S]
-    def apply[S[_],D](d: D)(implicit i: S[D]): Box[S] = new {
+    def apply[S[_],D](d: D)(using i: S[D]): Box[S] = new {
       type Data = D
       val * = d
       val DI = i
